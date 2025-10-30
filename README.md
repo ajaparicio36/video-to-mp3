@@ -26,17 +26,20 @@ A modern, browser-based video to MP3 converter built with Next.js, FFmpeg WASM, 
 ### Installation
 
 1. Clone the repository:
+
 ```bash
 git clone https://github.com/yourusername/video-to-mp3.git
 cd video-to-mp3
 ```
 
 2. Install dependencies:
+
 ```bash
 yarn install
 ```
 
 3. Run the development server:
+
 ```bash
 yarn dev
 ```
@@ -132,4 +135,3 @@ This project is open source and available under the [MIT License](LICENSE).
 Your Name - [@yourtwitter](https://twitter.com/yourtwitter)
 
 Project Link: [https://github.com/yourusername/video-to-mp3](https://github.com/yourusername/video-to-mp3)
-
