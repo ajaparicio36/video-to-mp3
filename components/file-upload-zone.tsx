@@ -1,15 +1,18 @@
-'use client';
+"use client";
 
-import { useCallback } from 'react';
-import { Upload, FileVideo } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useCallback } from "react";
+import { Upload, FileVideo } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface FileUploadZoneProps {
   onFilesAdded: (files: File[]) => void;
   disabled?: boolean;
 }
 
-export function FileUploadZone({ onFilesAdded, disabled }: FileUploadZoneProps) {
+export function FileUploadZone({
+  onFilesAdded,
+  disabled,
+}: FileUploadZoneProps) {
   const handleDrop = useCallback(
     (e: React.DragEvent<HTMLDivElement>) => {
       e.preventDefault();
@@ -39,7 +42,7 @@ export function FileUploadZone({ onFilesAdded, disabled }: FileUploadZoneProps) 
         onFilesAdded(files);
       }
       // Reset input to allow selecting the same file again
-      e.target.value = '';
+      e.target.value = "";
     },
     [onFilesAdded, disabled]
   );
@@ -49,12 +52,12 @@ export function FileUploadZone({ onFilesAdded, disabled }: FileUploadZoneProps) 
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       className={cn(
-        'relative rounded-xl border-2 border-dashed transition-all duration-200',
-        'hover:border-primary/50 hover:bg-primary/5',
+        "relative rounded-xl border-2 border-dashed transition-all duration-200",
+        "hover:border-primary/50 hover:bg-primary/5",
         disabled
-          ? 'cursor-not-allowed opacity-50'
-          : 'cursor-pointer border-border',
-        'bg-background'
+          ? "cursor-not-allowed opacity-50"
+          : "cursor-pointer border-border",
+        "bg-background"
       )}
     >
       <input

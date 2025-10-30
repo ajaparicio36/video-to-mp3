@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { FileVideo, Music, CheckCircle2, AlertCircle, X } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { formatFileSize } from '@/lib/file-utils';
-import type { VideoFile } from '@/lib/file-utils';
+import { FileVideo, Music, CheckCircle2, AlertCircle, X } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { formatFileSize } from "@/lib/file-utils";
+import type { VideoFile } from "@/lib/file-utils";
 
 interface VideoFileCardProps {
   videoFile: VideoFile;
@@ -16,18 +16,18 @@ interface VideoFileCardProps {
 export function VideoFileCard({ videoFile, onRemove }: VideoFileCardProps) {
   const getStatusBadge = () => {
     switch (videoFile.status) {
-      case 'pending':
+      case "pending":
         return <Badge variant="secondary">Pending</Badge>;
-      case 'converting':
+      case "converting":
         return <Badge variant="default">Converting...</Badge>;
-      case 'completed':
+      case "completed":
         return (
           <Badge variant="default" className="bg-green-500 hover:bg-green-600">
             <CheckCircle2 className="mr-1 h-3 w-3" />
             Completed
           </Badge>
         );
-      case 'error':
+      case "error":
         return (
           <Badge variant="destructive">
             <AlertCircle className="mr-1 h-3 w-3" />
@@ -42,7 +42,7 @@ export function VideoFileCard({ videoFile, onRemove }: VideoFileCardProps) {
       <CardContent className="p-4">
         <div className="flex items-start gap-4">
           <div className="rounded-lg bg-primary/10 p-3">
-            {videoFile.status === 'completed' ? (
+            {videoFile.status === "completed" ? (
               <Music className="h-6 w-6 text-green-500" />
             ) : (
               <FileVideo className="h-6 w-6 text-primary" />
@@ -64,14 +64,14 @@ export function VideoFileCard({ videoFile, onRemove }: VideoFileCardProps) {
                   size="icon"
                   className="h-8 w-8"
                   onClick={() => onRemove(videoFile.id)}
-                  disabled={videoFile.status === 'converting'}
+                  disabled={videoFile.status === "converting"}
                 >
                   <X className="h-4 w-4" />
                 </Button>
               </div>
             </div>
 
-            {videoFile.status === 'converting' && (
+            {videoFile.status === "converting" && (
               <div className="space-y-1">
                 <Progress value={videoFile.progress} className="h-2" />
                 <p className="text-xs text-muted-foreground">
@@ -80,7 +80,7 @@ export function VideoFileCard({ videoFile, onRemove }: VideoFileCardProps) {
               </div>
             )}
 
-            {videoFile.status === 'error' && videoFile.error && (
+            {videoFile.status === "error" && videoFile.error && (
               <p className="text-sm text-destructive">{videoFile.error}</p>
             )}
           </div>
